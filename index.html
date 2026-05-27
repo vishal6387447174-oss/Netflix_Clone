@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="top-nav" id="topNav">
+        <a class="logo" href="#home">NETFLIX</a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#tvShows">TV Shows</a>
+            <a href="#movies">Movies</a>
+            <a href="#newPopular">New & Popular</a>
+            <a href="#myList">My List</a>
+            <a href="#plans">Plans</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <label class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="searchInput" placeholder="Titles, people, genres">
+            </label>
+
+            <button class="icon-button" id="notificationButton" aria-label="Notifications">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <button class="profile-button" id="profileButton">
+                <span id="profileInitial">G</span>
+                <i class="fa-solid fa-caret-down"></i>
+            </button>
+        </div>
+    </header>
+
+    <main id="home">
+        <section class="hero" id="hero">
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+                <p class="series-label">N Series</p>
+                <h1 id="heroTitle">Shadow Protocol</h1>
+                <p class="hero-meta" id="heroMeta">2026 | U/A 16+ | 2h 14m | Thriller</p>
+                <p class="hero-description" id="heroDescription">
+                    A retired intelligence analyst is pulled back into a global conspiracy when a missing file exposes secrets no one was meant to find.
+                </p>
+                <div class="hero-buttons">
+                    <button class="play-button" id="heroPlay">
+                        <i class="fa-solid fa-play"></i>
+                        Play
+                    </button>
+                    <button class="more-button" id="heroMore">
+                        <i class="fa-solid fa-circle-info"></i>
+                        More Info
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="billboard-row">
+            <article>
+                <span>Top 10</span>
+                <strong>Most watched today in India</strong>
+            </article>
+            <article>
+                <span>4K</span>
+                <strong>Ultra HD stories for premium screens</strong>
+            </article>
+            <article>
+                <span>Kids</span>
+                <strong>Family profiles with safer viewing</strong>
+            </article>
+        </section>
+
+        <section class="control-panel">
+            <div>
+                <p>Browse</p>
+                <h2 id="resultHeading">Popular on Netflix</h2>
+            </div>
+            <div class="filters">
+                <select id="genreFilter" aria-label="Filter by genre">
+                    <option value="all">All Genres</option>
+                    <option value="thriller">Thriller</option>
+                    <option value="action">Action</option>
+                    <option value="drama">Drama</option>
+                    <option value="comedy">Comedy</option>
+                    <option value="sci-fi">Sci-Fi</option>
+                    <option value="family">Family</option>
+                </select>
+                <select id="sortFilter" aria-label="Sort titles">
+                    <option value="featured">Featured</option>
+                    <option value="rating">Highest rated</option>
+                    <option value="year">Newest</option>
+                    <option value="az">A to Z</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="title-grid" id="searchResults"></section>
+
+        <section class="content-row" id="continueSection">
+            <div class="section-heading">
+                <h2>Continue Watching</h2>
+                <button data-row="continueRow" class="row-scroll">See all</button>
+            </div>
+            <div class="poster-row" id="continueRow"></div>
+        </section>
+
+        <section class="content-row" id="movies">
+            <div class="section-heading">
+                <h2>Popular on Netflix</h2>
+                <button data-row="popularRow" class="row-scroll">See all</button>
+            </div>
+            <div class="poster-row" id="popularRow"></div>
+        </section>
+
+        <section class="content-row" id="tvShows">
+            <div class="section-heading">
+                <h2>TV Shows</h2>
+                <button data-row="showsRow" class="row-scroll">See all</button>
+            </div>
+            <div class="poster-row" id="showsRow"></div>
+        </section>
+
+        <section class="content-row" id="newPopular">
+            <div class="section-heading">
+                <h2>New & Popular</h2>
+                <button data-row="newRow" class="row-scroll">See all</button>
+            </div>
+            <div class="poster-row" id="newRow"></div>
+        </section>
+
+        <section class="content-row" id="myList">
+            <div class="section-heading">
+                <h2>My List <span id="listCount">0</span></h2>
+                <button id="clearList">Clear list</button>
+            </div>
+            <div class="poster-row" id="myListRow"></div>
+        </section>
+
+        <section class="plans-section" id="plans">
+            <div class="section-heading">
+                <div>
+                    <p>Subscription</p>
+                    <h2>Choose the plan that fits your screen</h2>
+                </div>
+                <strong id="activePlan">No active plan</strong>
+            </div>
+
+            <div class="plans-grid">
+                <article class="plan-card">
+                    <h3>Mobile</h3>
+                    <p class="plan-price">Rs. 149 <span>/ month</span></p>
+                    <ul>
+                        <li>Phone and tablet</li>
+                        <li>480p video quality</li>
+                        <li>1 active device</li>
+                    </ul>
+                    <button data-plan="Mobile">Select Mobile</button>
+                </article>
+
+                <article class="plan-card featured-plan">
+                    <span class="plan-badge">Most popular</span>
+                    <h3>Standard</h3>
+                    <p class="plan-price">Rs. 499 <span>/ month</span></p>
+                    <ul>
+                        <li>TV, laptop, phone and tablet</li>
+                        <li>1080p Full HD</li>
+                        <li>2 active devices</li>
+                    </ul>
+                    <button data-plan="Standard">Select Standard</button>
+                </article>
+
+                <article class="plan-card">
+                    <h3>Premium</h3>
+                    <p class="plan-price">Rs. 649 <span>/ month</span></p>
+                    <ul>
+                        <li>Best for big screens</li>
+                        <li>4K + HDR quality</li>
+                        <li>4 active devices</li>
+                    </ul>
+                    <button data-plan="Premium">Select Premium</button>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <aside class="profile-menu" id="profileMenu" aria-hidden="true">
+        <button id="openAuth">
+            <span class="avatar">G</span>
+            <strong id="profileName">Guest</strong>
+        </button>
+        <button id="manageProfile">Manage Profiles</button>
+        <button id="accountSettings">Account</button>
+        <button id="signOut">Sign out of Netflix</button>
+    </aside>
+
+    <section class="modal" id="authModal" aria-hidden="true">
+        <div class="modal-card auth-card">
+            <button class="close-modal" data-close="authModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2 id="authTitle">Sign In</h2>
+            <p>Use any email and password for this browser demo.</p>
+
+            <form id="loginForm" class="auth-form">
+                <input type="email" id="loginEmail" placeholder="Email address" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit">Sign In</button>
+            </form>
+
+            <form id="signupForm" class="auth-form hidden">
+                <input type="text" id="signupName" placeholder="Your name" required>
+                <input type="email" id="signupEmail" placeholder="Email address" required>
+                <input type="password" id="signupPassword" placeholder="Password" required minlength="4">
+                <button type="submit">Create Account</button>
+            </form>
+
+            <button class="text-button" id="switchAuth">New to Netflix? Sign up now.</button>
+        </div>
+    </section>
+
+    <section class="modal" id="detailModal" aria-hidden="true">
+        <div class="modal-card detail-card">
+            <button class="close-modal" data-close="detailModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="detail-hero" id="detailHero">
+                <div>
+                    <h2 id="detailTitle">Title</h2>
+                    <div class="hero-buttons">
+                        <button class="play-button" id="detailPlay">
+                            <i class="fa-solid fa-play"></i>
+                            Play
+                        </button>
+                        <button class="round-action" id="detailList" aria-label="Add to list">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="detail-body">
+                <div>
+                    <p class="match-line"><span id="detailMatch">98% Match</span> <b id="detailYear">2026</b> <b id="detailRating">U/A 16+</b></p>
+                    <p id="detailDescription"></p>
+                </div>
+                <div class="detail-facts">
+                    <p><span>Cast:</span> Maya Rao, Arjun Mehta, Lina Shah</p>
+                    <p><span>Genres:</span> <b id="detailGenres"></b></p>
+                    <p><span>This title is:</span> Suspenseful, cinematic, binge-worthy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="watch-player" id="watchPlayer" aria-hidden="true">
+        <button class="close-player" id="closePlayer" aria-label="Close player">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div class="player-screen">
+            <div class="play-ring">
+                <i class="fa-solid fa-play"></i>
+            </div>
+            <h2 id="playerTitle">Now Playing</h2>
+            <p>This is a frontend demo player screen.</p>
+            <div class="fake-controls">
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="toast" id="toast"></div>
+
+    <footer>
+        <div class="footer-inner">
+            <p>Questions? Call 000-800-919-1694</p>
+            <div class="footer-links">
+                <a>FAQ</a>
+                <a>Help Centre</a>
+                <a>Account</a>
+                <a>Media Centre</a>
+                <a>Investor Relations</a>
+                <a>Jobs</a>
+                <a>Privacy</a>
+                <a>Terms of Use</a>
+            </div>
+            <p>Netflix Clone India</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
